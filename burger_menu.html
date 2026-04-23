@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Burgers - L'Artisanale</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            height: auto !important;
+            min-height: 0 !important;
+            overflow-x: hidden;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #f5f5f4; /* stone-100 */
+        }
+        .grain-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 50;
+            background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        /* Drawer Overlay - Side */
+        #info-drawer {
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #info-drawer.closed {
+            transform: translateX(100%);
+        }
+        #drawer-backdrop {
+            transition: opacity 0.5s ease;
+        }
+        #drawer-backdrop.closed {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .item-image {
+            height: 100px;
+        }
+        @media (min-width: 768px) {
+            .item-image { height: 200px; }
+        }
+    </style>
+</head>
+<body class="relative flex flex-col text-stone-900">
+    <!-- Subtle Grain Overlay -->
+    <div class="grain-overlay"></div>
+
+    <!-- Decorative Gradients -->
+
+
+    <div class="relative z-10 flex flex-col px-2 pt-10 pb-0 max-w-2xl mx-auto w-full">
+        <div class="max-w-6xl mx-auto w-full">
+            <!-- Discreet Functional Header -->
+            <header class="flex items-center justify-between mb-6">
+                <!-- Back Button -->
+                <a href="index.html" class="w-9 h-9 bg-stone-100 hover:bg-stone-200 rounded-full flex items-center justify-center text-stone-600 hover:text-stone-900 transition-all focus:outline-none">
+                    <i data-lucide="chevron-left" style="width: 18px; height: 18px;"></i>
+                </a>
+
+                <div class="flex items-center gap-3">
+                    <a href="tel:0782777560" class="w-9 h-9 bg-stone-100 text-stone-900 rounded-full flex items-center justify-center transform transition-transform hover:scale-[1.02] active:scale-[0.98]">
+                        <i data-lucide="phone" style="width: 16px; height: 16px;"></i>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Header Title -->
+            <header class="mb-6 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+                <div>
+                    <h1 class="text-5xl sm:text-7xl font-black italic tracking-tighter leading-none mb-4 uppercase">NOS <br> BURGERS</h1>
+                </div>
+
+                <!-- Menu Formula -->
+                <div class="flex">
+                <div class="bg-stone-100 p-4 rounded-2xl animate-fade">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-amber-400 text-stone-950 px-2 py-0.5 rounded text-[10px] font-black uppercase">Formule</div>
+                        <span class="text-xs font-bold text-stone-700 uppercase tracking-wider">+ 200 DA : FRITES + BOISSON</span>
+                    </div>
+                </div>
+                </div>
+            </header>
+
+            <!-- Menu List (Expandable Rows) -->
+            <div id="burger-list" class="grid grid-cols-2 gap-3 pb-6">
+                
+                <!-- CHEESE BURGER -->
+                <div class="group animate-fade bg-white rounded-3xl overflow-hidden" style="box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+                    <div class="relative h-40 md:h-48 overflow-hidden flex items-center justify-center bg-stone-100">
+                        <div class="absolute top-2 left-2 z-10"><span class="bg-amber-400 text-stone-900 text-[7px] md:text-[9px] font-black uppercase px-1.5 py-0.5 rounded-lg">+ 200 DA MENU</span></div>
+                        <img src="cheese-burger.png" alt="Cheese Burger" class="w-4/5 h-4/5 object-contain group-hover:scale-105 transition-transform duration-500 mx-auto rounded-3xl">
+                        
+                    </div>
+                    <div class="p-4 md:p-6 pb-5 md:pb-6">
+                        <h3 class="text-xs md:text-xl font-bold tracking-tighter uppercase group-hover:text-amber-600 transition-colors text-stone-900">Cheese Burger</h3><p class="text-[8px] md:text-[11px] text-stone-500 uppercase leading-relaxed tracking-wider mt-1">Steak, Slice, Salade, Tomate, Sauce au choix.</p><div class="flex justify-end mt-2"><span class="text-xs md:text-lg font-black italic text-amber-600">250 DA</span></div>
+                    </div>
+                </div>
+
+                <!-- CHICKEN CRISPY -->
+                <div class="group animate-fade bg-white rounded-3xl overflow-hidden" style="box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+                    <div class="relative h-40 md:h-48 overflow-hidden flex items-center justify-center bg-stone-100">
+                        <div class="absolute top-2 left-2 z-10"><span class="bg-amber-400 text-stone-900 text-[7px] md:text-[9px] font-black uppercase px-1.5 py-0.5 rounded-lg">+ 200 DA MENU</span></div>
+                        <img src="chicken-crispy.png" alt="Chicken Crispy" class="w-4/5 h-4/5 object-contain group-hover:scale-105 transition-transform duration-500 mx-auto rounded-3xl">
+                        
+                    </div>
+                    <div class="p-4 md:p-6 pb-5 md:pb-6">
+                        <h3 class="text-xs md:text-xl font-bold tracking-tighter uppercase group-hover:text-amber-600 transition-colors text-stone-900">Chicken Crispy</h3><p class="text-[8px] md:text-[11px] text-stone-500 uppercase leading-relaxed tracking-wider mt-1">Chicken, Slice, Salade, Tomate, Sauce au choix.</p><div class="flex justify-end mt-2"><span class="text-xs md:text-lg font-black italic text-amber-600">300 DA</span></div>
+                    </div>
+                </div>
+
+                <!-- DOUBLE CHICKENS CRISPY -->
+                <div class="group animate-fade bg-white rounded-3xl overflow-hidden" style="box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+                    <div class="relative h-40 md:h-48 overflow-hidden flex items-center justify-center bg-stone-100">
+                        <div class="absolute top-2 left-2 z-10"><span class="bg-amber-400 text-stone-900 text-[7px] md:text-[9px] font-black uppercase px-1.5 py-0.5 rounded-lg">+ 200 DA MENU</span></div>
+                        <img src="double-chicken-crispy.png" alt="Double Chicken Crispy" class="w-4/5 h-4/5 object-contain group-hover:scale-105 transition-transform duration-500 mx-auto rounded-3xl">
+                        
+                    </div>
+                    <div class="p-4 md:p-6 pb-5 md:pb-6">
+                        <h3 class="text-xs md:text-xl font-bold tracking-tighter uppercase group-hover:text-amber-600 transition-colors text-stone-900">Double Chicken</h3><p class="text-[8px] md:text-[11px] text-stone-500 uppercase leading-relaxed tracking-wider mt-1">2 Chickens, 2 Slices, Salade, Tomate, Sauce au choix.</p><div class="flex justify-end mt-2"><span class="text-xs md:text-lg font-black italic text-amber-600">450 DA</span></div>
+                    </div>
+                </div>
+
+                <!-- DOUBLE CHEESE -->
+                <div class="group animate-fade bg-white rounded-3xl overflow-hidden" style="box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+                    <div class="relative h-40 md:h-48 overflow-hidden flex items-center justify-center bg-stone-100">
+                        <div class="absolute top-2 left-2 z-10"><span class="bg-amber-400 text-stone-900 text-[7px] md:text-[9px] font-black uppercase px-1.5 py-0.5 rounded-lg">+ 200 DA MENU</span></div>
+                        <img src="double-cheese.png" alt="Double Cheese" class="w-4/5 h-4/5 object-contain group-hover:scale-105 transition-transform duration-500 mx-auto rounded-3xl">
+                        
+                    </div>
+                    <div class="p-4 md:p-6 pb-5 md:pb-6">
+                        <h3 class="text-xs md:text-xl font-bold tracking-tighter uppercase group-hover:text-amber-600 transition-colors text-stone-900">Double Cheese</h3><p class="text-[8px] md:text-[11px] text-stone-500 uppercase leading-relaxed tracking-wider mt-1">2 Steaks, 2 Slices, Salade, Tomate, Sauce au choix.</p><div class="flex justify-end mt-2"><span class="text-xs md:text-lg font-black italic text-amber-600">450 DA</span></div>
+                    </div>
+                </div>
+
+                <!-- MIX BURGER -->
+                <div class="group animate-fade bg-white rounded-3xl overflow-hidden" style="box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+                    <div class="relative h-40 md:h-48 overflow-hidden flex items-center justify-center bg-stone-100">
+                        <div class="absolute top-2 left-2 z-10"><span class="bg-amber-400 text-stone-900 text-[7px] md:text-[9px] font-black uppercase px-1.5 py-0.5 rounded-lg">+ 200 DA MENU</span></div>
+                        <img src="mix-burger.png" alt="Mix Burger" class="w-4/5 h-4/5 object-contain group-hover:scale-105 transition-transform duration-500 mx-auto rounded-3xl">
+                        
+                    </div>
+                    <div class="p-4 md:p-6 pb-5 md:pb-6">
+                        <h3 class="text-xs md:text-xl font-bold tracking-tighter uppercase group-hover:text-amber-600 transition-colors text-stone-900">Mix Burger</h3><p class="text-[8px] md:text-[11px] text-stone-500 uppercase leading-relaxed tracking-wider mt-1">Steak, Chicken, 2 Slices, Salade, Tomate, Sauce au choix.</p><div class="flex justify-end mt-2"><span class="text-xs md:text-lg font-black italic text-amber-600">450 DA</span></div>
+                    </div>
+                </div>
+
+                <!-- LE GOURMAND -->
+                <div class="group animate-fade bg-white rounded-3xl overflow-hidden" style="box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+                    <div class="relative h-40 md:h-48 overflow-hidden flex items-center justify-center bg-stone-100">
+                        <div class="absolute top-2 left-2 z-10"><span class="bg-amber-400 text-stone-900 text-[7px] md:text-[9px] font-black uppercase px-1.5 py-0.5 rounded-lg">+ 200 DA MENU</span></div>
+                        <img src="le-gourmand.png" alt="Le Gourmand" class="w-4/5 h-4/5 object-contain group-hover:scale-105 transition-transform duration-500 mx-auto rounded-3xl">
+                        
+                    </div>
+                    <div class="p-4 md:p-6 pb-5 md:pb-6">
+                        <h3 class="text-xs md:text-xl font-bold tracking-tighter uppercase group-hover:text-amber-600 transition-colors text-stone-900">Le Gourmand</h3><p class="text-[8px] md:text-[11px] text-stone-500 uppercase leading-relaxed tracking-wider mt-1">Steak, Dinde Fumée, Slices, Salade, Tomate, Sauce au choix.</p><div class="flex justify-end mt-2"><span class="text-xs md:text-lg font-black italic text-amber-600">450 DA</span></div>
+                    </div>
+                </div>
+
+                <!-- TRIPLE CHEESE -->
+                <div class="group animate-fade bg-white rounded-3xl overflow-hidden" style="box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+                    <div class="relative h-40 md:h-48 overflow-hidden flex items-center justify-center bg-stone-100">
+                        <div class="absolute top-2 left-2 z-10"><span class="bg-amber-400 text-stone-900 text-[7px] md:text-[9px] font-black uppercase px-1.5 py-0.5 rounded-lg">+ 200 DA MENU</span></div>
+                        <img src="triple-cheese.png" alt="Triple Cheese" class="w-4/5 h-4/5 object-contain group-hover:scale-105 transition-transform duration-500 mx-auto rounded-3xl">
+                        
+                    </div>
+                    <div class="p-4 md:p-6 pb-5 md:pb-6">
+                        <h3 class="text-xs md:text-xl font-bold tracking-tighter uppercase group-hover:text-amber-600 transition-colors text-stone-900">Triple Cheese</h3><p class="text-[8px] md:text-[11px] text-stone-500 uppercase leading-relaxed tracking-wider mt-1">3 Steaks, 3 Slices, Salade, Tomate, Sauce au choix.</p><div class="flex justify-end mt-2"><span class="text-xs md:text-lg font-black italic text-amber-600">600 DA</span></div>
+                    </div>
+                </div>
+
+                <!-- CROQUE-MONSIEUR -->
+                <div class="group animate-fade bg-white rounded-3xl overflow-hidden" style="box-shadow: 0 2px 10px rgba(0,0,0,0.06);">
+                    <div class="relative h-40 md:h-48 overflow-hidden flex items-center justify-center bg-stone-100">
+                        <div class="absolute top-2 left-2 z-10"><span class="bg-amber-400 text-stone-900 text-[7px] md:text-[9px] font-black uppercase px-1.5 py-0.5 rounded-lg">+ 200 DA MENU</span></div>
+                        <img src="croque-monsieur.png" alt="Croque-Monsieur" class="w-4/5 h-4/5 object-contain group-hover:scale-105 transition-transform duration-500 mx-auto rounded-3xl">
+                        
+                    </div>
+                    <div class="p-4 md:p-6 pb-5 md:pb-6">
+                        <h3 class="text-xs md:text-xl font-bold tracking-tighter uppercase group-hover:text-amber-600 transition-colors text-stone-900">Croque-Monsieur</h3><p class="text-[8px] md:text-[11px] text-stone-500 uppercase leading-relaxed tracking-wider mt-1">Crème Fraîche, 1 Tranche de Dinde Fumée, 1 Slice, Fromage Râpé.</p><div class="flex justify-end mt-2"><span class="text-xs md:text-lg font-black italic text-amber-600">250 DA</span></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Additional Options Toggles -->
+            <div class="mt-4 space-y-4 pb-4">
+                <!-- Frites Toggle -->
+                <div class="group">
+                    <button onclick="toggleSection('frites-content', 'frites-icon')" class="w-full flex items-center justify-between p-3 bg-stone-100 border border-stone-200 rounded-2xl hover:bg-stone-200 transition-all focus:outline-none">
+                        <div class="flex items-center gap-2">
+                            <div class="w-6 h-6 bg-amber-100 rounded-lg flex items-center justify-center">
+                                <i data-lucide="utensils" class="text-amber-600" style="width: 12px; height: 12px;"></i>
+                            </div>
+                            <span class="text-xs font-black italic tracking-tighter uppercase text-stone-900">Frites</span>
+                        </div>
+                        <i id="frites-icon" data-lucide="chevron-down" class="text-stone-500 transition-transform duration-300"></i>
+                    </button>
+                    <div id="frites-content" class="hidden overflow-hidden bg-stone-50 rounded-b-2xl border-x border-b border-stone-200 p-3 animate-fade">
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                                <span class="text-stone-400 font-bold uppercase tracking-widest text-[9px]">Barquette Simple</span>
+                                <span class="text-amber-600 font-black italic text-[9px]">150 DA</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                                <span class="text-stone-400 font-bold uppercase tracking-widest text-[9px]">Portion X3</span>
+                                <span class="text-amber-600 font-black italic text-[9px]">300 DA</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                                <span class="text-stone-400 font-bold uppercase tracking-widest text-[9px]">Portion X5</span>
+                                <span class="text-amber-600 font-black italic text-[9px]">500 DA</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-stone-400 font-bold uppercase tracking-widest text-[9px]">Portion X7</span>
+                                <span class="text-amber-600 font-black italic text-[9px]">600 DA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Supplements Toggle -->
+                <div class="group">
+                    <button onclick="toggleSection('supps-content', 'supps-icon')" class="w-full flex items-center justify-between p-3 bg-stone-100 border border-stone-200 rounded-2xl hover:bg-stone-200 transition-all focus:outline-none">
+                        <div class="flex items-center gap-2">
+                            <div class="w-6 h-6 bg-amber-100 rounded-lg flex items-center justify-center">
+                                <i data-lucide="plus-circle" class="text-amber-600" style="width: 12px; height: 12px;"></i>
+                            </div>
+                            <span class="text-xs font-black italic tracking-tighter uppercase text-stone-900">Suppléments</span>
+                        </div>
+                        <i id="supps-icon" data-lucide="chevron-down" class="text-stone-500 transition-transform duration-300"></i>
+                    </button>
+                    <div id="supps-content" class="hidden overflow-hidden bg-stone-50 rounded-b-2xl border-x border-b border-stone-200 p-3 animate-fade">
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                                <span class="text-stone-400 font-bold uppercase tracking-widest text-[9px]">Oignons Caramélisés</span>
+                                <span class="text-emerald-600 font-black italic uppercase text-[9px]">Gratuit</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                                <span class="text-stone-400 font-bold uppercase tracking-widest text-[9px]">Cornichons</span>
+                                <span class="text-emerald-600 font-black italic uppercase text-[9px]">Gratuit</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                                <span class="text-stone-400 font-bold uppercase tracking-widest text-[9px]">Oeuf / Slice</span>
+                                <span class="text-amber-600 font-black italic text-[9px]">50 DA</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-stone-400 font-bold uppercase tracking-widest text-[9px]">Dinde Fumée</span>
+                                <span class="text-amber-600 font-black italic text-[9px]">150 DA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drinks Toggle -->
+                <div class="group">
+                    <button onclick="toggleSection('drinks-content', 'drinks-icon')" class="w-full flex items-center justify-between p-3 bg-stone-100 border border-stone-200 rounded-2xl hover:bg-stone-200 transition-all focus:outline-none">
+                        <div class="flex items-center gap-2">
+                            <div class="w-6 h-6 bg-amber-100 rounded-lg flex items-center justify-center">
+                                <i data-lucide="cup-soda" class="text-amber-600" style="width: 12px; height: 12px;"></i>
+                            </div>
+                            <span class="text-xs font-black italic tracking-tighter uppercase text-stone-900">Boissons</span>
+                        </div>
+                        <i id="drinks-icon" data-lucide="chevron-down" class="text-stone-500 transition-transform duration-300"></i>
+                    </button>
+                    <div id="drinks-content" class="hidden overflow-hidden bg-stone-50 rounded-b-2xl border-x border-b border-stone-200 p-3 animate-fade">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-4">
+                            <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                                <span class="text-stone-500 text-[10px] font-bold uppercase tracking-widest">Eau 33 CL</span>
+                                <span class="text-amber-600 font-black italic text-[9px]">30 DA</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                                <span class="text-stone-500 text-[10px] font-bold uppercase tracking-widest">Eau Gazeuse 33 CL</span>
+                                <span class="text-amber-600 font-black italic text-[9px]">50 DA</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                                <span class="text-stone-500 text-[10px] font-bold uppercase tracking-widest">Jus 33 CL</span>
+                                <span class="text-amber-600 font-black italic text-[9px]">100 DA</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                                <span class="text-stone-500 text-[10px] font-bold uppercase tracking-widest">Canette 33 CL</span>
+                                <span class="text-amber-600 font-black italic text-[9px]">100 DA</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-white/5 pb-2">
+                                <span class="text-stone-500 text-[10px] font-bold uppercase tracking-widest">Boisson Gazeuse 1L</span>
+                                <span class="text-amber-600 font-black italic text-[9px]">150 DA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sauces Toggle -->
+                <div class="group">
+                    <button onclick="toggleSection('sauces-content', 'sauces-icon')" class="w-full flex items-center justify-between p-3 bg-stone-100 border border-stone-200 rounded-2xl hover:bg-stone-200 transition-all focus:outline-none">
+                        <div class="flex items-center gap-2">
+                            <div class="w-6 h-6 bg-amber-100 rounded-lg flex items-center justify-center">
+                                <i data-lucide="droplets" class="text-amber-600" style="width: 12px; height: 12px;"></i>
+                            </div>
+                            <span class="text-xs font-black italic tracking-tighter uppercase text-stone-900">Sauces</span>
+                        </div>
+                        <i id="sauces-icon" data-lucide="chevron-down" class="text-stone-500 transition-transform duration-300"></i>
+                    </button>
+                    <div id="sauces-content" class="hidden overflow-hidden bg-stone-50 rounded-b-2xl border-x border-b border-stone-200 p-3 animate-fade">
+                        <p class="text-[9px] text-stone-500 mb-4 uppercase tracking-[0.2em] font-bold">Incluses au choix :</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 bg-stone-100 border border-stone-200 rounded-lg text-[9px] font-black uppercase tracking-widest text-stone-600">Ketchup</span>
+                            <span class="px-3 py-1.5 bg-stone-100 border border-stone-200 rounded-lg text-[9px] font-black uppercase tracking-widest text-stone-600">Mayonnaise</span>
+                            <span class="px-3 py-1.5 bg-stone-100 border border-stone-200 rounded-lg text-[9px] font-black uppercase tracking-widest text-stone-600">Moutarde</span>
+                            <span class="px-3 py-1.5 bg-stone-100 border border-stone-200 rounded-lg text-[9px] font-black uppercase tracking-widest text-stone-600">Harissa</span>
+                            <span class="px-3 py-1.5 bg-stone-100 border border-stone-200 rounded-lg text-[9px] font-black uppercase tracking-widest text-stone-600">Burger</span>
+                            <span class="px-3 py-1.5 bg-stone-100 border border-stone-200 rounded-lg text-[9px] font-black uppercase tracking-widest text-stone-600">Algérienne</span>
+                            <span class="px-3 py-1.5 bg-stone-100 border border-stone-200 rounded-lg text-[9px] font-black uppercase tracking-widest text-stone-600">Barbecue</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Logo bas de page -->
+        <footer class="flex flex-col items-center justify-center py-8 gap-2 opacity-100">
+            <img src="logo.png" alt="Logo" style="width: 40px; height: 40px; object-fit: contain;">
+            <div class="flex flex-col items-center gap-1">
+                <span class="text-sm font-black tracking-tighter text-stone-900 uppercase italic">L'Artisanale</span>
+                <span class="text-[8px] font-bold text-stone-400 uppercase tracking-[0.2em]">Draria, Alger</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Toggle Section Logic
+        function toggleSection(contentId, iconId) {
+            const content = document.getElementById(contentId);
+            const icon = document.getElementById(iconId);
+            const isHidden = content.classList.contains('hidden');
+            
+            if (isHidden) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+    </script>
+</body>
+</html>
